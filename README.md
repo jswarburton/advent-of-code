@@ -1,6 +1,6 @@
 # Advent of Code
 
-![](https://github.com/jswarburton/advent-of-code-2023/workflows/Python%20CI/badge.svg)
+![](https://github.com/jswarburton/advent-of-code/actions/workflows/python.yml/badge.svg)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/release/python-3130/)
 
 Python solutions for [Advent of Code](https://adventofcode.com) 🎄🎅
