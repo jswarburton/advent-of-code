@@ -2,19 +2,32 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: ./setup_day.sh <DAY_NUMBER> [YEAR]"
-  echo "YEAR defaults to the current year"
+  echo "Usage: ./setup_day.sh [DAY_NUMBER [YEAR]]"
+  echo "In December, DAY_NUMBER and YEAR default to today; otherwise both are required"
   exit 1
 }
 
-if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]
+# Puzzles unlock at midnight US Eastern time, so use that for "today"
+today=$(TZ=America/New_York date +%Y-%m-%d)
+current_year=${today%%-*}
+current_month=$(echo "$today" | cut -d- -f2)
+current_day=${today##*-}
+
+if [ "$#" -gt 2 ]
 then
   usage
 fi
 
-[[ $1 =~ ^[0-9]+$ ]] || usage
-day=$((10#$1))
-year=${2:-$(date +%Y)}
+if [ "$#" -lt 2 ] && [ "$current_month" != "12" ]
+then
+  echo "It's not December, so both DAY_NUMBER and YEAR are required"
+  usage
+fi
+
+day_arg=${1:-$current_day}
+[[ $day_arg =~ ^[0-9]+$ ]] || usage
+day=$((10#$day_arg))
+year=${2:-$current_year}
 [[ $year =~ ^[0-9]{4}$ ]] || usage
 
 if [ "$day" -lt 1 ] || [ "$day" -gt 25 ]
