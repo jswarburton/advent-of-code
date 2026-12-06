@@ -9,7 +9,9 @@ metastore/
 derby.log
 
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
 /out/
 
 .idea_modules/
