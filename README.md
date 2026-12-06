@@ -27,6 +27,6 @@ To reformat and apply lint fixes run:
 
 Save your Advent of Code session cookie to `.session`, then run:
 
-    ./setup_day.sh <DAY_NUMBER> [YEAR]
+    ./setup_day.sh [DAY [YEAR]]
 
-`YEAR` defaults to the current year. This creates the solution and test files from `template/` and downloads your puzzle input.
+In December, `DAY` and `YEAR` default to today's puzzle (by US Eastern time, when puzzles unlock), so `./setup_day.sh` on its own sets up today. Outside December both are required. This creates the solution and test files from `template/` and downloads your puzzle input.

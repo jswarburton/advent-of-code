@@ -2,24 +2,50 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: ./setup_day.sh <DAY_NUMBER> [YEAR]"
-  echo "YEAR defaults to the current year"
+  echo "Usage: ./setup_day.sh [DAY [YEAR]]"
+  echo "In December, DAY and YEAR default to today; otherwise both are required"
   exit 1
 }
 
-if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]
+# Puzzles unlock at midnight US Eastern time, so use that for "today"
+today=$(TZ=America/New_York date +%Y-%m-%d)
+current_year=${today%%-*}
+current_month=$(echo "$today" | cut -d- -f2)
+current_day=${today##*-}
+
+if [ "$#" -gt 2 ]
 then
   usage
 fi
 
-[[ $1 =~ ^[0-9]+$ ]] || usage
-day=$((10#$1))
-year=${2:-$(date +%Y)}
+if [ "$#" -lt 2 ] && [ "$current_month" != "12" ]
+then
+  echo "It's not December, so both DAY and YEAR are required"
+  usage
+fi
+
+day_arg=${1:-$current_day}
+[[ $day_arg =~ ^[0-9]+$ ]] || usage
+day=$((10#$day_arg))
+year=${2:-$current_year}
 [[ $year =~ ^[0-9]{4}$ ]] || usage
 
-if [ "$day" -lt 1 ] || [ "$day" -gt 25 ]
+# Advent of Code has 12 puzzles from 2025 onwards, 25 before that
+if [ "$year" -ge 2025 ]
 then
-  echo "DAY_NUMBER must be between 1 and 25"
+  max_day=12
+else
+  max_day=25
+fi
+
+if [ "$day" -lt 1 ] || [ "$day" -gt "$max_day" ]
+then
+  if [ "$#" -eq 0 ]
+  then
+    echo "There's no puzzle today (only days 1-$max_day in $year); pass DAY and YEAR"
+  else
+    echo "DAY must be between 1 and $max_day for $year"
+  fi
   exit 1
 fi
 
