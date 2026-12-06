@@ -9,6 +9,7 @@ metastore/
 derby.log
 
 .idea/
+.vscode/
 /out/
 
 .idea_modules/
