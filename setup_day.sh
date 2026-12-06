@@ -30,9 +30,22 @@ day=$((10#$day_arg))
 year=${2:-$current_year}
 [[ $year =~ ^[0-9]{4}$ ]] || usage
 
-if [ "$day" -lt 1 ] || [ "$day" -gt 25 ]
+# Advent of Code has 12 puzzles from 2025 onwards, 25 before that
+if [ "$year" -ge 2025 ]
 then
-  echo "DAY must be between 1 and 25"
+  max_day=12
+else
+  max_day=25
+fi
+
+if [ "$day" -lt 1 ] || [ "$day" -gt "$max_day" ]
+then
+  if [ "$#" -eq 0 ]
+  then
+    echo "There's no puzzle today (only days 1-$max_day in $year); pass DAY and YEAR"
+  else
+    echo "DAY must be between 1 and $max_day for $year"
+  fi
   exit 1
 fi
 
