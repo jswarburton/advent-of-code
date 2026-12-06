@@ -11,15 +11,15 @@ For descriptions of the puzzles see the website.
 
     pyenv virtualenv 3.13 aoc
     pyenv activate aoc
-    pip install -r test-requirements.txt
+    pip install --group test  # needs pip 25.1+
 
 ## Running tests and checking formatting
 
-Tests and formatting checks can be run locally in the activated `pyenv` environment:
+Tests, formatting and lint checks can be run locally in the activated `pyenv` environment:
 
     tox
 
-To reformat run:
+To reformat and apply lint fixes run:
 
     tox -e format
 

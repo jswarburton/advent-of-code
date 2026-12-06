@@ -1,0 +1,57 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+requires-python = ">=3.13"
+
+[dependency-groups]
+solutions = [
+    "sympy",
+    "z3-solver==4.15.4.0",
+]
+test = [
+    { include-group = "solutions" },
+    "pytest",
+    "parameterized",
+    "coverage",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E741"]  # allow single-letter names like `l`
+
+[tool.pytest.ini_options]
+python_classes = ["*Test", "Test*"]
+junit_family = "legacy"
+
+[tool.tox]
+requires = ["tox>=4.22"]
+env_list = ["lint", "test"]
+skip_missing_interpreters = true
+
+[tool.tox.env_run_base]
+base_python = ["python3.13"]
+skip_install = true
+set_env = { PYTHONPATH = "{tox_root}/main" }
+
+[tool.tox.env.test]
+dependency_groups = ["test"]
+commands = [
+    ["coverage", "erase"],
+    ["coverage", "run", "--source", "{tox_root}/main", "-m", "pytest", "--junit-xml=junit.xml", "{tox_root}/tests"],
+    ["coverage", "xml", "-o", "cobertura.xml"],
+]
+
+[tool.tox.env.lint]
+deps = ["ruff"]
+commands = [
+    ["ruff", "format", "--check", "{tox_root}/main", "{tox_root}/tests"],
+    ["ruff", "check", "{tox_root}/main", "{tox_root}/tests"],
+]
+
+# Not run automatically by `tox`
+[tool.tox.env.format]
+deps = ["ruff"]
+commands = [
+    ["ruff", "check", "--fix", "{tox_root}/main", "{tox_root}/tests"],
+    ["ruff", "format", "{tox_root}/main", "{tox_root}/tests"],
+]
