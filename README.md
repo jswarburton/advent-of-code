@@ -22,3 +22,11 @@ Tests and formatting checks can be run locally in the activated `pyenv` environm
 To reformat run:
 
     tox -e format
+
+## Setting up a new day
+
+Save your Advent of Code session cookie to `.session`, then run:
+
+    ./setup_day.sh <DAY_NUMBER> [YEAR]
+
+`YEAR` defaults to the current year. This creates the solution and test files from `template/` and downloads your puzzle input.

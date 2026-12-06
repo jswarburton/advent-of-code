@@ -1,16 +1,16 @@
 set -euo pipefail
 
-if [ "$#" -ne 1 ]
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]
 then
-  echo "One argument required"
-  echo "Usage: ./setup_day.sh <DAY_NUMBER>"
+  echo "Usage: ./setup_day.sh <DAY_NUMBER> [YEAR]"
+  echo "YEAR defaults to the current year"
   exit 1
 fi
 
-year="2025"
 day=$1
+year=${2:-$(date +%Y)}
 
-echo "Creating files for day $day"
+echo "Creating files for $year day $day"
 
 padded_day=$(printf "%02d" ${day})
 
