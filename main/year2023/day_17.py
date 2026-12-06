@@ -1,5 +1,6 @@
-from main.file_reader import read
 import heapq
+
+from main.file_reader import read
 
 
 def solve_1(grid: list) -> int:

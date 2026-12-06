@@ -1,8 +1,8 @@
-from main.file_reader import read
-
 from itertools import combinations
 
-from sympy import symbols, Symbol, solve, Eq
+from sympy import Eq, Symbol, solve, symbols
+
+from main.file_reader import read
 
 
 def solve_1(input: list, start=200000000000000, end=400000000000000) -> int:

@@ -1,5 +1,6 @@
-from main.file_reader import read
 import sys
+
+from main.file_reader import read
 
 sys.setrecursionlimit(100000)
 
