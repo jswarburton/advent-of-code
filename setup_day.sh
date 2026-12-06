@@ -2,8 +2,8 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: ./setup_day.sh [DAY_NUMBER [YEAR]]"
-  echo "In December, DAY_NUMBER and YEAR default to today; otherwise both are required"
+  echo "Usage: ./setup_day.sh [DAY [YEAR]]"
+  echo "In December, DAY and YEAR default to today; otherwise both are required"
   exit 1
 }
 
@@ -20,7 +20,7 @@ fi
 
 if [ "$#" -lt 2 ] && [ "$current_month" != "12" ]
 then
-  echo "It's not December, so both DAY_NUMBER and YEAR are required"
+  echo "It's not December, so both DAY and YEAR are required"
   usage
 fi
 
@@ -32,7 +32,7 @@ year=${2:-$current_year}
 
 if [ "$day" -lt 1 ] || [ "$day" -gt 25 ]
 then
-  echo "DAY_NUMBER must be between 1 and 25"
+  echo "DAY must be between 1 and 25"
   exit 1
 fi
 
